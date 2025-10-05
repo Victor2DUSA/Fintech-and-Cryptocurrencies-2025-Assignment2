@@ -5,15 +5,16 @@ pragma solidity ^0.7.0;
 import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 
-contract MemeCoin is ERC20, Ownable{
-
+contract MemeCoin is ERC20, Ownable {
     uint8 constant _decimals = 18;
 
     event PoolCreated(address tk, address pool, uint160 sqrtPriceX96);
 
-    // TODO: create a _totalSupply of 1000 tokens which have 18 decimal places
+    // Total supply of 1000 tokens with 18 decimal places
+    uint256 private _totalSupply = 1000 * 10 ** 18;
 
     constructor() ERC20("Meme Coin", "MC") {
-        // TODO: mint the _totalSupply of tokens to the owner
+        // Mint the total supply to the owner (msg.sender)
+        _mint(msg.sender, _totalSupply);
     }
 }
